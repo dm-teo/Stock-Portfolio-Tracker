@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LogIn</title>
+
+    <style>
+        body {font-family: sans-sherif; background-color: #f0f2f5;}
+        .login-card {
+            width: 360px;
+            margin: 100px auto;
+            padding: 50px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%; /* Make the inputs fill the width of the card */
+            padding: 15px; /* Add comfortable space for typing */
+            margin-bottom: 15px; /* Add space between the input fields */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Important rule to make width and padding play nicely */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #33154A;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer; /* Change the mouse to a pointer on hover */
+        }
+        button:hover {
+            background-color: #9974B0;
+        }
+        /* Center the main heading */
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #33154A;
+        }
+
+        /* Style the paragraph text at the bottom */
+        p {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Style the error message to be red and bold */
+        .error {
+            color: #dc3545; /* Red */
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="login-card">
+        <h2>Login</h2>
+        {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+        <form method="post">
+            Username: <input type="text" name="username" required><br>
+            Password: <input type="password" name="password" required><br>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a href="/register">Register here</a>.</p>
+    </div>
+
+</body>
+</html>
